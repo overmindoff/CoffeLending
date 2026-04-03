@@ -1,5 +1,8 @@
 "use client";
 
+const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
+
+
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Button } from "@heroui/react";
@@ -44,7 +47,7 @@ export default function ContactSection() {
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-          transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+          transition={{ duration: 0.7, ease: EASE }}
           className="mb-12 sm:mb-16"
         >
           <span className="text-coffee-brown tracking-[0.3em] text-xs sm:text-sm font-semibold uppercase">
@@ -61,7 +64,7 @@ export default function ContactSection() {
           <motion.div
             initial={{ opacity: 0, x: -32 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -32 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
             className="flex flex-col gap-6"
           >
             <a
@@ -140,7 +143,7 @@ export default function ContactSection() {
           <motion.div
             initial={{ opacity: 0, x: 32 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 32 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
           >
             <div className="bg-coffee-card border border-white/5 p-8 sm:p-10 h-full flex flex-col justify-center">
               {submitted ? (

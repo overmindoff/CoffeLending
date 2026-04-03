@@ -1,7 +1,10 @@
 "use client";
 
+const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
+
+
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "motion/react";
+import { motion, useScroll, useTransform, useSpring, MotionValue } from "motion/react";
 import { Button } from "@heroui/react";
 
 // ─── CSS-animated coffee background ──────────────────────────────────────────
@@ -9,8 +12,8 @@ function CoffeeBackground({
   imageScale,
   imageY,
 }: {
-  imageScale: ReturnType<typeof useTransform>;
-  imageY: ReturnType<typeof useTransform>;
+  imageScale: MotionValue<number>;
+  imageY: MotionValue<string>;
 }) {
   return (
     <motion.div
@@ -137,11 +140,11 @@ export default function HeroSection() {
   };
   const fadeUp = {
     hidden: { opacity: 0, y: 28 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.21, 0.47, 0.32, 0.98] } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } },
   };
   const lineReveal = {
     hidden: { scaleX: 0, originX: 0 },
-    visible: { scaleX: 1, transition: { duration: 0.9, delay: 0.45, ease: [0.21, 0.47, 0.32, 0.98] } },
+    visible: { scaleX: 1, transition: { duration: 0.9, delay: 0.45, ease: EASE } },
   };
 
   return (

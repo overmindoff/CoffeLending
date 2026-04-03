@@ -1,5 +1,8 @@
 "use client";
 
+const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
+
+
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useInView } from "motion/react";
@@ -81,7 +84,7 @@ function MenuCard({ item, index }: MenuCardProps) {
       transition={{
         duration: 0.6,
         delay: (index % 4) * 0.1,
-        ease: [0.21, 0.47, 0.32, 0.98],
+        ease: EASE,
       }}
     >
       <Card
@@ -136,7 +139,7 @@ export default function MenuSection() {
           ref={titleRef}
           initial={{ opacity: 0, y: 32 }}
           animate={titleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-          transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+          transition={{ duration: 0.7, ease: EASE }}
           className="mb-12 sm:mb-16"
         >
           <span className="text-coffee-brown tracking-[0.3em] text-xs sm:text-sm font-semibold uppercase">

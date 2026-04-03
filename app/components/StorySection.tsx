@@ -1,5 +1,8 @@
 "use client";
 
+const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
+
+
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Card } from "@heroui/react";
@@ -72,7 +75,7 @@ function StepCard({ step, index }: StepCardProps) {
       transition={{
         duration: 0.7,
         delay: index * 0.18,
-        ease: [0.21, 0.47, 0.32, 0.98],
+        ease: EASE,
       }}
     >
       <Card
@@ -121,7 +124,7 @@ export default function StorySection() {
           ref={titleRef}
           initial={{ opacity: 0, y: 32 }}
           animate={titleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-          transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+          transition={{ duration: 0.7, ease: EASE }}
           className="mb-16 sm:mb-20"
         >
           <span className="text-coffee-brown tracking-[0.3em] text-xs sm:text-sm font-semibold uppercase">
